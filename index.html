@@ -41,11 +41,15 @@
       const viewport = new Viewport(myCanvas);
       const graphEditor = new GraphEditor(viewport, graph);
 
+      let oldGrapHash = graph.hash();
       animate();
 
       function animate() {
         viewport.reset();
-        world.generate();
+        if (graph.hash() != oldGrapHash) {
+          world.generate();
+          oldGrapHash = graph.hash();
+        }
         world.draw(ctx);
         ctx.globalAlpha = 0.1;
         graphEditor.display();

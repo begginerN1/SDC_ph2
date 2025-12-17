@@ -81,10 +81,29 @@ class Polygon {
     return intersectionCount % 2 == 1;
   }
 
+  distanceToPoint(p) {
+    return Math.min(...this.segments.map((s) => s.distanceToPoint(p)));
+  }
+
+  distanceToPoly(poly) {
+    return Math.min(...this.points.map((p) => poly.distanceToPoint(p)));
+  }
+
   drawSegments(ctx) {
     for (const seg of this.segments) {
       seg.draw(ctx, { color: getRandomColor(), width: 5 });
     }
+  }
+
+  intersectsPoly(poly) {
+    for (let s1 of this.segments) {
+      for (let s2 of poly.segments) {
+        if (getIntersection(s1.p1, s1.p2, s2.p1, s2.p2)) {
+          return true;
+        }
+      }
+    }
+    return false;
   }
 
   draw(
